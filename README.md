@@ -23,25 +23,25 @@ Réglage à faire une seule fois : **Settings > Pages > Build and deployment > S
 
 ## Direction artistique
 
-**Le site est un comptoir de bistrot.** Ardoise noire, craie blanche, tickets de papier. Rustique et atypique, strictement noir et blanc.
+**Un bistrot en plein jour.** Lumineux, rustique, un peu vintage : papier crème, kraft et sauge pâle (les murs verts du salon), encre brune, bois de pin et lumière d'ampoules à filament. Les ardoises noires restent accrochées au mur pour les tarifs et les avis, en contrepoint.
 
 - **Fil rouge : le pointillé.** Points de conduite des menus (nom ········ prix), ligne de coupe du préchargeur, perforations, bords de boutons, soulignement des liens, focus clavier, barres de progression.
-- **Palette (7 valeurs)** : `ardoise` #0d0d0c (fond), `charbon` #1a1a18 (surfaces), `fumée` #33322e (filets), `cendre` #9b988f (texte secondaire sur sombre), `papier` #e7e3d8 (ticket, tirages), `craie` #f4f1e9 (blanc), `encre douce` #5b5952 (texte secondaire sur clair). Aucune teinte de couleur dans l'interface.
-- **Seule couleur du site : celle des cheveux.** Les photos sont en noir et blanc ; au survol (ou au centre de l'écran sur mobile), la teinte réelle revient.
-- **Typographies** (auto-hébergées) : Holtwood One SC (caractères de bois d'affiche, titres géants), Libre Franklin (texte), Covered By Your Grace (notes à la craie), Special Elite (ticket de caisse).
-- **Séparateurs** : bords en dents de scie (ciseaux cranteurs) entre sections sombres et claires, tickets découpés, bandes de scotch.
+- **Palette** : `crème` #f7f0de (fond de page), `kraft` #e7d5ae, `sauge` #dce2c6, `encre` #1f1a14 (texte), `encre douce` #66594a (texte secondaire), `laiton` #8f5f1f (notes manuscrites, intertitres), `papier` #fbf6e9 (tirages, ticket) ; côté ardoises : `ardoise` #14110e, `cendre` #aaa296 et `craie` #f4eddc. Contrastes vérifiés (texte courant ≥ 4,9:1).
+- **Images en couleur**, telles que photographiées. L'ambiance vintage vient du papier (fibres, rousseurs légères, vignettage), du grain, des tirages cadrés et scotchés, des ombres chaudes, et non d'un filtre sur les photos.
+- **Typographies** (auto-hébergées) : Holtwood One SC (caractères de bois d'affiche, titres géants), Libre Franklin (texte), Covered By Your Grace (notes manuscrites), Special Elite (ticket de caisse).
+- **Séparateurs** : bords en dents de scie (ciseaux cranteurs) entre toutes les sections, tickets découpés, bandes de scotch kraft.
 
 ## Sections et mouvements
 
 | Section | Mise en scène |
 |---|---|
 | Préchargeur | Des ciseaux coupent un pointillé de gauche à droite avec un compteur, puis l'écran s'ouvre en deux. |
-| Hero | Titre lettre par lettre derrière un masque, parallax sur 4 couches (fond, mot fantôme, tirages photo, lampes), lampes suspendues qui se balancent et scintillent, **lampe de comptoir** : la lumière suit le curseur et révèle des notes à la craie cachées. |
+| Hero | Titre lettre par lettre derrière un masque, parallax sur 4 couches (fond, mot fantôme, tirages photo, lampes), lampes suspendues qui se balancent et scintillent, **lampe de comptoir** : la lumière suit le curseur et révèle des notes manuscrites cachées. |
 | Marquee | Deux bandes qui se croisent ; vitesse et sens réagissent au scroll. |
 | Savoir-faire | Section **pinnée** en 4 temps, rideau d'images, Ken Burns, rail pointillé qui se remplit. |
 | La carte | **Défilement horizontal** piloté par le scroll : une ardoise par famille de prestations, inclinaison 3D avec reflet. |
 | Le ticket | Un ticket de caisse qui s'imprime, chiffres qui comptent. |
-| Galerie | Révélation en cercle, colonnes décalées, image qui bouge dans son cadre, couleur au survol. |
+| Galerie | Deux grilles : les photos de cheveux en portrait, puis le salon en paysage (haute définition). Révélation en cercle, colonnes décalées, image qui bouge dans son cadre, inclinaison 3D et légende au survol. |
 | Avis | Carrousel glissable (souris, tactile, flèches du clavier), boutons précédent/suivant, pause. |
 | Bon à savoir | Accordéon animé. |
 | Rendez-vous | Numéro cliquable géant et sceau tournant magnétique. |
@@ -71,7 +71,8 @@ Les horaires apparaissent à quatre endroits : le tableau de la section « Nous 
 
 ## À fournir ou à décider
 
-- **Photos en meilleure définition.** Les 5 photos reçues mesurent environ 200 × 270 px ; elles ont été agrandies ×3 et passées en noir et blanc avec du grain, ce qui les adoucit sans les rendre nettes. Le site les montre en petit format (tirages épinglés) pour cette raison. Avec des originaux de 1500 px de large ou plus, il suffit de remplacer les fichiers de `assets/img/` (`balayage`, `blond`, `chignon`, `vitrine`, `facade`, en versions couleur et `-bw`).
+- **Photos de cheveux en meilleure définition.** Les 5 premières photos reçues (balayage, blond, chignon, vitrine, façade) mesurent environ 200 × 270 px ; elles ont été agrandies ×3, ce qui les adoucit sans les rendre nettes. Le site les montre donc en petit format (tirages épinglés). Les 5 photos du salon reçues ensuite (`salon`, `comptoir`, `entree`, `lavage`, `devanture`, en `.webp`, 1120 px de large) sont nettes et servent aux grands formats. Avec des originaux de 1500 px ou plus pour les cheveux, il suffit de remplacer les fichiers de `assets/img/`.
+- **Fichiers inutilisés** : les anciennes versions noir et blanc `assets/img/*-bw.jpg` ne sont plus référencées ; elles peuvent être supprimées du dépôt.
 - **Vidéo du hero** : non réalisée (aucun outil de génération vidéo n'était disponible). Le hero fonctionne avec des photos ; si une vidéo 16:9 est fournie, elle se glisse dans `.hero__bg` (`autoplay muted loop playsinline`, image de secours déjà en place).
 - **Nom de domaine** : une fois connu, ajouter `<link rel="canonical">`, `og:image`, `og:url` et les champs `url` et `image` des données structurées (ils nécessitent une URL absolue).
 - **Mentions légales / politique de confidentialité** : à fournir par le salon ; non rédigées.
@@ -85,7 +86,7 @@ assets/css/style.css    styles (jetons de design en tête de fichier)
 assets/js/main.js       animations et interactions
 assets/vendor/          GSAP 3.15.1 (ScrollTrigger, SplitText, Draggable), Lenis 1.3.27
 assets/fonts/           polices (woff2, sous-ensemble latin)
-assets/img/             photos traitées, textures (ardoise, plâtre, papier, grain), favicon
+assets/img/             photos, textures de papier (crème, kraft, sauge, ticket), ardoise, grain, favicon
 .claude/skills/         skills de design installés dans le projet
 ```
 
