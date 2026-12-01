@@ -664,24 +664,19 @@
         gsap.to(ticket, { rotation: -1.2, ease: 'none', scrollTrigger: { trigger: ticket, start: 'top bottom', end: 'bottom top', scrub: true } });
       }
 
-      /* Galerie : révélation en cercle, colonnes décalées, image qui bouge dans son cadre */
-      var grid = $('.gallery__grid');
-      if (grid) {
-        var shots = $$('.shot', grid);
+      /* Galerie (deux grilles) : révélation en cercle, colonnes décalées, image qui bouge dans son cadre */
+      $$('.gallery__grid').forEach(function (grid) {
         gsap.fromTo($$('.shot__frame', grid), { clipPath: 'circle(0% at 50% 50%)' },
           { clipPath: 'circle(88% at 50% 50%)', duration: 1.8, ease: 'expo.out', stagger: 0.13, scrollTrigger: { trigger: grid, start: 'top 82%', once: true } });
-        shots.forEach(function (s) {
+        $$('.shot', grid).forEach(function (s) {
           var sp = parseFloat(s.getAttribute('data-speed')) || 0;
           if (window.innerWidth >= 900) {
             gsap.fromTo(s, { y: sp * 900 }, { y: -sp * 900, ease: 'none', scrollTrigger: { trigger: grid, start: 'top bottom', end: 'bottom top', scrub: true } });
           }
           gsap.fromTo($('.shot__par', s), { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } });
-          if (!fine.matches) {
-            ScrollTrigger.create({ trigger: s, start: 'center 64%', end: 'center 36%', toggleClass: { targets: s, className: 'is-color' } });
-          }
         });
-        gsap.to('.gallery__ghost', { xPercent: -12, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } });
-      }
+      });
+      gsap.to('.gallery__ghost', { xPercent: -12, ease: 'none', scrollTrigger: { trigger: '.gallery', start: 'top bottom', end: 'bottom top', scrub: true } });
 
       /* Avis : les notes arrivent une à une */
       gsap.from($$('.review'), {
