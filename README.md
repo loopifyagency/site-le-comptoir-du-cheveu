@@ -72,7 +72,6 @@ Les horaires apparaissent à quatre endroits : le tableau de la section « Nous 
 ## À fournir ou à décider
 
 - **Photos de cheveux en meilleure définition.** Les 5 premières photos reçues (balayage, blond, chignon, vitrine, façade) mesurent environ 200 × 270 px ; elles ont été agrandies ×3, ce qui les adoucit sans les rendre nettes. Le site les montre donc en petit format (tirages épinglés). Les 5 photos du salon reçues ensuite (`salon`, `comptoir`, `entree`, `lavage`, `devanture`, en `.webp`, 1120 px de large) sont nettes et servent aux grands formats. Avec des originaux de 1500 px ou plus pour les cheveux, il suffit de remplacer les fichiers de `assets/img/`.
-- **Fichiers inutilisés** : les anciennes versions noir et blanc `assets/img/*-bw.jpg` ne sont plus référencées ; elles peuvent être supprimées du dépôt.
 - **Vidéo du hero** : non réalisée (aucun outil de génération vidéo n'était disponible). Le hero fonctionne avec des photos ; si une vidéo 16:9 est fournie, elle se glisse dans `.hero__bg` (`autoplay muted loop playsinline`, image de secours déjà en place).
 - **Nom de domaine** : une fois connu, ajouter `<link rel="canonical">`, `og:image`, `og:url` et les champs `url` et `image` des données structurées (ils nécessitent une URL absolue).
 - **Mentions légales / politique de confidentialité** : à fournir par le salon ; non rédigées.
